@@ -1,4 +1,4 @@
-﻿# From an empty folder to MP4
+# From an empty folder to MP4
 
 Use desktop Blender (our test used its 5.3.1 Python module) and FFmpeg with libx264. Get them from blender.org/download and ffmpeg.org/download.html. Extract the FFmpeg build if zipped. Locate ffmpeg.exe in bin. No separate Python or plugin is needed. Read make.py first. It builds a scene locally and writes into a new subfolder.
 

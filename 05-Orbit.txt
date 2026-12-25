@@ -1,4 +1,4 @@
-﻿# Orbit, a 15-second camera exercise
+# Orbit, a 15-second camera exercise
 
 Copy rebuild.py, delay.py and proof.py into a fresh folder. Set the program paths there using 02. The bundled Orbit.blend is for comparison. Build your own copy with this command.
 
