@@ -1,0 +1,89 @@
+﻿# From an empty folder to MP4
+
+Use desktop Blender (our test used its 5.3.1 Python module) and FFmpeg with libx264. Get them from blender.org/download and ffmpeg.org/download.html. Extract the FFmpeg build if zipped. Locate ffmpeg.exe in bin. No separate Python or plugin is needed. Read make.py first. It builds a scene locally and writes into a new subfolder.
+
+## Windows
+
+Open Take1 in Explorer, type powershell in the address bar and press Enter. Replace both example paths with the actual paths from Copy as path. Use one pair of quotes. Run lines individually in the same window.
+
+$B = "C:\Program Files\Blender Foundation\Blender 5.3\blender.exe"
+
+$F = "C:\Tools\ffmpeg\bin\ffmpeg.exe"
+
+& $B --version
+
+& $F -version
+
+## macOS
+
+In Terminal type cd followed by a space, drag Take1 into the window and press Return. Replace the FFmpeg path with your executable, or use F=ffmpeg if already installed on PATH.
+
+B="/Applications/Blender.app/Contents/MacOS/Blender"
+
+F="/opt/homebrew/bin/ffmpeg"
+
+"$B" --version
+
+"$F" -version
+
+## Run one stage at a time
+
+Both version checks should print version numbers. If a command fails, check the program path. If make.py is missing, check the current folder and hidden .txt extensions. After moving to a fresh take, reopen the terminal there and repeat the setup.
+
+Windows
+
+& $B --background --factory-startup --python-exit-code 1 --python make.py -- gray
+
+macOS
+
+"$B" --background --factory-startup --python-exit-code 1 --python make.py -- gray
+
+Open gray/Jar.blend. View > Cameras > Active Camera. Hover over the timeline, press Shift+Left Arrow to jump to frame 1, then Space. The four PNGs are stills. If playback stutters, judge speed from the draft video.
+
+Windows
+
+& $B --background --factory-startup --python-exit-code 1 --python make.py -- look
+
+macOS
+
+"$B" --background --factory-startup --python-exit-code 1 --python make.py -- look
+
+Check look/jar_0061.png before proceeding.
+
+Windows
+
+& $B --background --factory-startup --python-exit-code 1 --python make.py -- draft
+
+macOS
+
+"$B" --background --factory-startup --python-exit-code 1 --python make.py -- draft
+
+Wait for draft/jar_0001.png through jar_0096.png, 640 × 360. Check for gaps. Then encode.
+
+Windows
+
+& $F -n -framerate 24 -start_number 1 -i draft/jar_%04d.png -frames:v 96 -c:v libx264 -pix_fmt yuv420p -movflags +faststart draft.mp4
+
+macOS
+
+"$F" -n -framerate 24 -start_number 1 -i draft/jar_%04d.png -frames:v 96 -c:v libx264 -pix_fmt yuv420p -movflags +faststart draft.mp4
+
+Windows
+
+& $B --background --factory-startup --python-exit-code 1 --python make.py -- final
+
+macOS
+
+"$B" --background --factory-startup --python-exit-code 1 --python make.py -- final
+
+Wait for the same 96 files in final at 1920 × 1080.
+
+Windows
+
+& $F -n -framerate 24 -start_number 1 -i final/jar_%04d.png -frames:v 96 -c:v libx264 -pix_fmt yuv420p -movflags +faststart final.mp4
+
+macOS
+
+"$F" -n -framerate 24 -start_number 1 -i final/jar_%04d.png -frames:v 96 -c:v libx264 -pix_fmt yuv420p -movflags +faststart final.mp4
+
+The MP4 appears in Take1. If interrupted, open that stage’s Jar.blend, set Output Properties > Frame Range > Start to the first missing frame, disable Overwrite and choose Render > Render Animation. If a PNG is corrupt, move it aside first. FFmpeg -n protects existing videos. Pick a new filename to retry.

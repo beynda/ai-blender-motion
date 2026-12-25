@@ -1,0 +1,91 @@
+﻿# Orbit, a 15-second camera exercise
+
+Copy rebuild.py, delay.py and proof.py into a fresh folder. Set the program paths there using 02. The bundled Orbit.blend is for comparison. Build your own copy with this command.
+
+Windows
+
+& $B --background --factory-startup --python-exit-code 1 --python rebuild.py
+
+macOS
+
+"$B" --background --factory-startup --python-exit-code 1 --python rebuild.py
+
+Open rebuild/Orbit.blend. View > Cameras > Active Camera. In the Outliner expand Satellite. To try building the same movement with AI, give it this brief and the camera table. Expect variations.
+
+> Build a gray satellite at the origin. Hull 1.6 × 1.35 × 1.25. Hinges Left and Right at X ±1.14, panels extending 2.42 outward. Rotate around local Z from −78° left and +78° right at 1 and 49 to 0° at 121. Sensor at (0,-0.65,0) facing −Y rotates around local X from 0° at 169 to 48° at 217. Planet diameter 41 at (0,2,-23). Add a temporary camera using the table, 44 mm lens, 36 mm sensor. Show frames 1–120 in gray and wait for approval.
+
+Frame / camera XYZ / target XYZ. The final camera position holds while the satellite continues to turn.
+
+  1   (-6, -14, 4)          (0, 0, -1)
+
+ 49   (-4, -11, 2)          (0, 0, -0.35)
+
+121   (0, -10, 1)           (0, 0, 0)
+
+169   (1, -5, 1)            (0, -0.7, 0)
+
+217   (1, -5, -1)           (0, -0.7, -0.2)
+
+265   (3, -8, 2)            (0, 0, -0.85)
+
+313   (5, -12, 4)           (0, 0, -1.25)
+
+360   (5, -12, 4)           (0, 0, -1.25)
+
+orbit/grey.jpg
+
+The supplied script already has materials. To isolate motion, render a gray override from the rebuilt file. This leaves the original intact. Check 49, 85, 121 and 193 against the strip above. Watch proof.mp4 before approving the colored frame at 121.
+
+Windows
+
+& $B --background --factory-startup --python-exit-code 1 --python proof.py
+
+macOS
+
+"$B" --background --factory-startup --python-exit-code 1 --python proof.py
+
+Windows
+
+& $F -n -framerate 24 -start_number 1 -i proof/test_%04d.png -frames:v 120 -c:v libx264 -pix_fmt yuv420p -movflags +faststart proof.mp4
+
+macOS
+
+"$F" -n -framerate 24 -start_number 1 -i proof/test_%04d.png -frames:v 120 -c:v libx264 -pix_fmt yuv420p -movflags +faststart proof.mp4
+
+orbit/shot121.png
+
+Open rebuild/Orbit.blend again. It starts at 100% and 12 samples. For a draft set Output Properties > Resolution Percentage to 30% and Render Properties > Sampling > Render > Max Samples to 2. Press F12 at 121. If both wings fit, set PNG output to //frames/orbit_ and Render > Render Animation. For full size restore 100% and 12 samples and use a separate output folder.
+
+From the original working folder, one level above rebuild, assemble the draft. For a full render change both the input folder and output name.
+
+Windows
+
+& $F -n -framerate 24 -start_number 1 -i rebuild/frames/orbit_%04d.png -frames:v 360 -c:v libx264 -pix_fmt yuv420p -movflags +faststart Orbit.mp4
+
+macOS
+
+"$F" -n -framerate 24 -start_number 1 -i rebuild/frames/orbit_%04d.png -frames:v 360 -c:v libx264 -pix_fmt yuv420p -movflags +faststart Orbit.mp4
+
+To delay just the lens by half a second, run this once. Compare rebuild/Orbit-delay.blend against rebuild/Orbit.blend at 193. The lens should have turned less. At 121 and 250 the poses should match. Keys move from 169 and 217 to 181 and 229.
+
+Windows
+
+& $B --background rebuild/Orbit.blend --python-exit-code 1 --python delay.py
+
+macOS
+
+"$B" --background rebuild/Orbit.blend --python-exit-code 1 --python delay.py
+
+## Route B | Live editing with MCP
+
+The community add-on can execute code inside Blender. Review the project before installing, use only a trusted local machine and keep the service off the public network. Skip this route if you only need the sample.
+
+1. From https://github.com/ahujasid/mcp-for-blender obtain addon.py from a reviewed release. In Edit > Preferences > Add-ons choose Install from Disk, select the file and enable MCP for Blender.
+
+2. In the 3D viewport press N, open MCP for Blender and choose Start MCP Server. Keep Blender open.
+
+3. With the Codex CLI and uvx available, register the bridge once using the maintainer’s command below. Restart Codex. Check the current README if the interface differs.
+
+codex mcp add blender -- uvx mcp-for-blender
+
+4. Ask for the open file name, frame range, active camera and children of Satellite without changing anything. Expect 1–360, Camera, Left, Right and Sensor among the results. If they differ, verify the open file and server port. Stop the server after work.

@@ -1,0 +1,127 @@
+﻿# Seven requests for a custom scene
+
+Beynda · https://beynda.com/en/ · In Codex, try GPT-6.3 Astra with High reasoning for the hinge, ring clearance and framing. Medium is a good starting point for smaller edits. The included scripts run without AI.
+
+Two ways to follow along. To see the finished scene, open ring/Final.blend in Blender, choose View > Cameras > Active Camera and move the timeline to 97. Use F12 for the final light and materials. The solid viewport is only a geometry preview.
+
+For a fresh build, make an empty folder called RingTake. Open a terminal there and set up Blender and FFmpeg as described in 02. Use your own scripts from a single AI conversation or copy only the five .py files from ring into RingTake. Pick one route. The bundled scripts already implement steps 1–3. Start running them at step 4. Each command below has a Windows and a Mac version. Run only the one for your system.
+
+If you create your own scripts, share only material you can use. Request local code only, with no network calls, installs or overwrites. Review each script before running it. Expect a different design. The measurements below are checkpoints from our example.
+
+## 1. Find a video you like and describe what moves
+
+> Study the attached frames at 0, 2 and 5 seconds. If missing, use this idea. A closed case fills a third of the frame width. The camera approaches, stops, then the lid opens to reveal a ring. Separate camera motion from object motion. Mark guesses. Suggest three original ways to reveal the ring using simple geometry.
+
+Three options are to open the lid, slide out a tray or lift the insert. We chose the first. The moment to watch is when the stone first catches the light. The ring itself stays still.
+
+## 2. Define what you can build
+
+> Plan a six-second silent 16:9 Blender shot at 24 fps. Z up, front towards negative Y. Base 3 × 2 × 0.6 centered at (0,0,0.3). Lid 3 × 2 × 0.2 closed at (0,0,0.7). Pivot at rear lower edge (0,1,0.6). Ring lying flat on the base in a recessed insert. Give the band an outer diameter of 1.066. Keep the highest prong below Z 0.57. Explain clearance and how the lid hides the ring. List parts and parent objects. No code yet.
+
+Build the tray as a hollow shell. In our file the band rests at Z 0.39 and the tallest prong reaches 0.566. The underside of the lid starts at 0.60, leaving about 0.034 units. If a larger stone clips through the lid, lower the seat. Parent the lining and trim on the lid to Lid, then parent Lid to Hinge. Keep Ring attached to Base.
+
+## 3. Agree on timing
+
+> Give a shot table with frame, time, camera position, target, lens and object angle. Use (frame minus 1) / 24. Frames 1–37 approach from (0,-10,6) to (0,-7,5), aiming at (0,0,1), 40 mm on a 36 mm sensor. Hold camera. Rotate hinge locally around X from 0 at 37 to −100 degrees at 97. Hold until 144. Check framing throughout.
+
+At frame 1 the case spans about 31% of the width. At 37 (1.5 s) it spans 44%. The hinge stays fixed at (0,1,0.6).
+
+At 67 (2.75 s) expect −50°. At 97 (4 s) expect −100°. If the front edge dives, check the sign and local axis. The hold lasts through 144, which starts at 5.958 s and ends at 6 s.
+
+## 4. Test five seconds in gray
+
+If working with AI, save only the code from each response in RingTake. Name the files case.py, light.py, check.py, refine.py and finish.py. Step 6 includes the extra revision. Keep all five together. For a new take use a fresh folder so you never overwrite approved work.
+
+> Write case.py for a fresh Blender 5.3 background process using the approved table. Build actual meshes, named hinge, temporary camera, floor and area light. Gray materials only. Save case/Case.blend with range 1–144 and PNG output //case_. Render frames 1–120 as case/case_0001.png through case/case_0120.png at 640 × 360, 24 fps, Cycles 2 samples. Refuse existing case folder. No network, installs or overwrites. Show code and wait.
+
+Check that the script stops at an existing case folder. Wait for 120 images before running FFmpeg. All paths below are relative to RingTake.
+
+Windows
+
+& $B --background --factory-startup --python-exit-code 1 --python case.py
+
+macOS
+
+"$B" --background --factory-startup --python-exit-code 1 --python case.py
+
+Windows
+
+& $F -n -framerate 24 -start_number 1 -i case/case_%04d.png -frames:v 120 -c:v libx264 -pix_fmt yuv420p -movflags +faststart test.mp4
+
+macOS
+
+"$F" -n -framerate 24 -start_number 1 -i case/case_%04d.png -frames:v 120 -c:v libx264 -pix_fmt yuv420p -movflags +faststart test.mp4
+
+ring/gray.mp4
+
+The hinge holds. The open lid almost touches the frame. We kept the motion and flagged the crop for step 6. Check your own frame 97 before adding color.
+
+## 5. Pick a lighting reference
+
+> Keep frame 97 fixed. Write light.py to open case/Case.blend in a new background process and make two stills. Use navy velvet and a gold ring. A has a wide soft light above left. B adds a narrow backlight on the right. Save A.png, B.png and A.blend, B.blend in a fresh looks folder. Leave the input intact. No network. Show the code first.
+
+Windows
+
+& $B --background --factory-startup --python-exit-code 1 --python light.py
+
+macOS
+
+"$B" --background --factory-startup --python-exit-code 1 --python light.py
+
+ring/AB.jpg
+
+Left is A. Its right edge fades into shadow. Right is B. The inner edge of the band reads more clearly but the bright patch on the table competes with the stone. We chose looks/B.blend and kept the table on the fix list.
+
+The supplied scripts use B. If you prefer A, ask your assistant to update both check.py and refine.py. A has no light named Strip, so skip the edits to that light. For your own design send the matching PNG and file name to your assistant.
+
+## 6. Compare against your choice
+
+> Open looks/B.blend and write check.py to render frames 1, 37, 67, 97, 120 and 144 into a new checks folder. Keep the camera and timing intact. After I share the images, compare the ring, the reflection and the clearance above the lid. Then write refine.py to apply only my approved changes, save approved/Approved.blend in a new folder and render those six frames again. Show each script separately before I run it.
+
+Windows
+
+& $B --background --factory-startup --python-exit-code 1 --python check.py
+
+macOS
+
+"$B" --background --factory-startup --python-exit-code 1 --python check.py
+
+Our changes for refine.py. Keep the 40 mm lens. Set Camera Data > Shift Y to −0.055 at frames 1 and 37 and +0.038 at 97, with a smooth transition. The camera stops moving at 37. The framing follows the opening lid. Increase the floor roughness from 0.43 to 0.79, widen the strip light from 0.65 to 1.1 and lower its power from 610 to 445 W. Use contrasting blue facets to make the stone readable.
+
+Windows
+
+& $B --background --factory-startup --python-exit-code 1 --python refine.py
+
+macOS
+
+"$B" --background --factory-startup --python-exit-code 1 --python refine.py
+
+ring/revision.jpg
+
+At frame 97 compare the original on the left with the revision on the right. Headroom grows from 2% to 9%. If you can see both edges of the case and your eye goes to the ring first, keep the revision. In the packaged project, finish.py reads approved/Approved.blend.
+
+## 7. Finish and verify
+
+> Write finish.py. Open approved/Approved.blend and save film/Final.blend in a new folder. Output 144 PNGs at 24 fps, 1920 × 1080, Cycles up to 32 samples with adaptive sampling and denoising. Use film/case_0001.png through film/case_0144.png. Check for gaps. Show code before running.
+
+The bundled script renders frame 97 first. It then renders 1–96. The scene holds completely still, so files 98–144 are copies of 97. If your lights, camera or subject keep moving, render every frame instead. The last file must exist before you encode.
+
+On our Core i7-10870H, the gray pass took about two minutes. For Full HD allow more time. Our full six-second shot took about 33 minutes of CPU rendering. Check the log and the output folder before deciding a render has stalled.
+
+Windows
+
+& $B --background --factory-startup --python-exit-code 1 --python finish.py
+
+macOS
+
+"$B" --background --factory-startup --python-exit-code 1 --python finish.py
+
+Windows
+
+& $F -n -framerate 24 -start_number 1 -i film/case_%04d.png -frames:v 144 -c:v libx264 -pix_fmt yuv420p -movflags +faststart Case.mp4
+
+macOS
+
+"$F" -n -framerate 24 -start_number 1 -i film/case_%04d.png -frames:v 144 -c:v libx264 -pix_fmt yuv420p -movflags +faststart Case.mp4
+
+Expect Case.mp4 in RingTake. Check its six seconds with 04. If rendering stops, open film/Final.blend, set the frame range from the first missing frame to 144, disable Overwrite and choose Render > Render Animation. Move any corrupt PNG out first. Rerun only the FFmpeg command once the sequence is complete. For a new edit, change the MP4 name.

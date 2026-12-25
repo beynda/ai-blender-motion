@@ -1,0 +1,11 @@
+﻿# Before you share the film
+
+1. At phone size, identify the object, read the label and describe the action without audio. If two things compete, stop the camera earlier.
+
+2. Scrub slowly around each change of direction. A flash usually warrants checking the neighboring PNG files. A jump with intact frames calls for checking keyframes and interpolation.
+
+3. At 24 fps expect 96 frames for the jar, 144 for the case, 192 for the fly-through or 360 for Orbit. Check 4, 6, 8 or 15 seconds in another player. Play twice to see whether the ending feels cut off.
+
+4. Optional sound. Put your own recorded click on a separate track in a 24 fps editor. Line up the waveform peak with lid contact at 3.5 seconds, frame 85 counting from 1. If the peak occurs 0.1 seconds into the recording, start the clip at 3.4 seconds. Check the exported MP4 with headphones.
+
+5. Keep the approved scene, code, settings and MP4 together. The supplied movies are silent. Live connections and Unreal require your own test.
